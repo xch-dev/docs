@@ -16,6 +16,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "sync-openapi": "./scripts/sync-openapi.sh",
+    "sync-walletconnect": "./scripts/sync-walletconnect.sh",
     "check:sdk-examples": "python3 scripts/check-sdk-examples.py"
   },
   "dependencies": {

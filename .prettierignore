@@ -3,6 +3,8 @@ build
 .docusaurus
 pnpm-lock.yaml
 src/openapi.json
+src/walletconnect-openapi.json
 docs/sage/rpc
+docs/sage/walletconnect
 docs/rpc
 sdk-examples/target

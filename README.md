@@ -14,7 +14,7 @@ pnpm install
 pnpm start
 ```
 
-`pnpm start` and `pnpm build` both generate the RPC reference pages first. The generated pages go to `docs/sage/rpc`, which is gitignored. To regenerate them on their own, run `pnpm gen-api-docs`.
+`pnpm start` and `pnpm build` generate the RPC and WalletConnect references from the checked-in specs. The generated pages in `docs/sage/rpc` and `docs/sage/walletconnect` are gitignored. To regenerate both references on their own, run `pnpm gen-api-docs`.
 
 Before opening a PR, run:
 
@@ -49,6 +49,18 @@ pnpm sync-openapi v0.13.1   # omit the tag to use the latest release
 ```
 
 To use a local Sage checkout instead, set `SAGE_DIR=/path/to/sage`.
+
+## WalletConnect reference
+
+The guide and method pages use the templates in `src/templates` and the generator in `src/walletconnect.ts`. To refresh `src/walletconnect-openapi.json` from `docs/generated/walletconnect-openapi.json` in Sage, run one of the following commands.
+
+```sh
+pnpm sync-walletconnect              # latest Sage tag
+pnpm sync-walletconnect <tag>        # a specific release
+SAGE_DIR=/path/to/sage pnpm sync-walletconnect
+```
+
+The initial preview uses the [spec from Sage PR #1134](https://github.com/xch-dev/sage/blob/e4df204b2f318fb702906fa00325af18919249bf/docs/generated/walletconnect-openapi.json). Sage v0.14.0 predates the spec. Syncing a tag without it leaves the checked-in copy intact. Once a release includes the spec, sync that tag and remove the preview notice from `src/templates/walletconnect-intro.mustache`.
 
 ## Deployment
 
