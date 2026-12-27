@@ -32,3 +32,9 @@
 .openapi-tabs__code-container {
   display: none !important;
 }
+
+/* Keep long field names and their required/nullable labels on screen. */
+.walletconnect-schema .openapi-schema__container {
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}

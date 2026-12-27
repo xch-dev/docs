@@ -1,0 +1,49 @@
+---
+id: {{{id}}}
+slug: /sage/walletconnect
+title: WalletConnect
+sidebar_label: Introduction
+---
+
+# WalletConnect
+
+Connect a dApp to Sage to read balances, create offers or request signatures. The wallet handles approval and signing. You can leave Sage's RPC server off.
+
+:::info[Reference preview]
+This reference follows the [Sage {{info.version}} development snapshot](https://github.com/xch-dev/sage/pull/1134). Check which methods the wallet approved for your session before calling them.
+:::
+
+## Connect to Sage
+
+1. Propose a WalletConnect session in the `chia` namespace. Request the active chain, `chia:mainnet` or `chia:testnet`, and list the methods your dApp uses under `optionalNamespaces.chia.methods`.
+2. Show the pairing URI as a QR code or let the user copy it. In Sage, open **Settings → Connected Apps → WalletConnect**, scan or paste the URI and select **Connect**.
+3. Review and approve the session in Sage. Use the returned session topic, chain and approved methods for requests. Sessions belong to the wallet and network that approved them.
+
+## Read the XCH balance
+
+With a WalletConnect Sign client called `client` and an approved mainnet `session`, request the XCH balance as follows.
+
+```ts
+const balance = await client.request({
+  topic: session.topic,
+  chainId: "chia:mainnet",
+  request: {
+    method: "chip0002_getAssetBalance",
+    params: { type: null, assetId: null },
+  },
+});
+```
+
+See [Get an asset balance](/sage/walletconnect/chip-0002-get-asset-balance) for the returned amounts and how to request a CAT balance.
+
+## Methods and approval
+
+The `chip0002_*` methods implement the CHIP-0002 wallet interface, including coin queries and signing. The `chia_*` methods cover higher-level tasks such as sending a payment, taking an offer or reading contacts. Both use the same session. The prefix alone does not tell you whether a request needs approval.
+
+- **No additional prompt** for connection and address queries, public keys, balance, coin, NFT and handle lookups, or [submitting an already signed transaction](/sage/walletconnect/chip-0002-send-transaction).
+- **Approval for each request** to sign, [send a payment](/sage/walletconnect/chia-send), create or take an offer, mint NFTs, read or add contacts, import or cancel offers, or update CAT details.
+- **Conditional approval** for [listing offers](/sage/walletconnect/chia-get-all-offers) and [looking up an offer](/sage/walletconnect/chia-get-offer-record). Sage prompts when `includeOfferData` is true because anyone with a signed offer can take it.
+
+## Request rules and errors
+
+{{{info.description}}}

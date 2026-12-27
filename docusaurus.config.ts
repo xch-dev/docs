@@ -2,6 +2,7 @@ import type * as Preset from "@docusaurus/preset-classic";
 import type { Config } from "@docusaurus/types";
 import type * as OpenApiPlugin from "docusaurus-plugin-openapi-docs";
 import { themes as prismThemes } from "prism-react-renderer";
+import { walletConnect } from "./src/walletconnect";
 
 const config: Config = {
   title: "xch.dev",
@@ -38,9 +39,10 @@ const config: Config = {
             "rpc/**",
           ],
           docItemComponent: "@theme/ApiItem",
-          // Generated RPC pages have no source file to edit.
+          // Generated reference pages have no source file to edit.
           editUrl: ({ docPath }) =>
-            docPath.startsWith("sage/rpc/")
+            docPath.startsWith("sage/rpc/") ||
+            docPath.startsWith("sage/walletconnect/")
               ? undefined
               : `https://github.com/xch-dev/docs/tree/main/docs/${docPath}`,
         },
@@ -83,6 +85,7 @@ const config: Config = {
               groupPathsBy: "tag",
             },
           } satisfies OpenApiPlugin.Options,
+          sage_walletconnect: walletConnect,
         },
       },
     ],

@@ -1,5 +1,6 @@
 import type { SidebarsConfig } from "@docusaurus/plugin-content-docs";
 import apiSidebarModule from "./docs/sage/rpc/sidebar";
+import walletConnectSidebar from "./docs/sage/walletconnect/sidebar";
 
 const sidebars: SidebarsConfig = {
   sage: [
@@ -14,6 +15,11 @@ const sidebars: SidebarsConfig = {
         { type: "doc", id: "sage/rpc-setup" },
         ...apiSidebarModule.slice(1),
       ],
+    },
+    {
+      type: "category",
+      label: "WalletConnect",
+      items: walletConnectSidebar,
     },
   ],
   sdk: [

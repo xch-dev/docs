@@ -7,7 +7,9 @@ import TabItem from '@theme/TabItem';
 
 # Getting Started
 
-This section covers Sage itself: building it from source, where it stores its files, how to configure it, and how to use its RPC. If you want to build your own application on the Chia blockchain, see the [Wallet SDK](/sdk) docs, which cover the Rust library Sage is built with.
+Learn how to build Sage from source, find its files, configure it, and use its RPC. To connect a dApp to a user's wallet, see the [WalletConnect guide and method reference](/sage/walletconnect).
+
+The [Wallet SDK](/sdk) docs cover the Rust library Sage uses to build applications on the Chia blockchain.
 
 :::info
 If you are looking for download instructions for the app, visit the [Sage Website](https://sagewallet.net).
